@@ -1,301 +1,835 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IAAC | International Airline and Aviation College</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-dark: #070a13;
-            --bg-card: #0f1626;
-            --accent-gold: #d4af37;
-            --accent-blue: #1e40af;
-            --text-main: #f9fafb;
-            --text-muted: #9ca3af;
-            --border: rgba(255, 255, 255, 0.06);
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EchoLine BPO - Scalable Global BPO Solutions</title>
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* Global Resets & Theme Variables */
+    :root {
+      --bg-dark: #0a0a0a;
+      --card-bg: #161513;
+      --card-hover: #1f1d1a;
+      --primary: #EC8A16;
+      --secondary: #FFDF05;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border-color: #27272a;
+      --glass-bg: rgba(22, 21, 19, 0.85);
+    }
 
-        /* Essential Reset to break out of all centered bounding boxes */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        html, body {
-            width: 100%;
-            max-width: 100%;
-            overflow-x: hidden;
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            font-family: 'Inter', sans-serif;
-            line-height: 1.5;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        /* 100% Window-Width Fluid Structural Row */
-        .full-window-row {
-            width: 100%;
-            padding-left: 3%;
-            padding-right: 3%;
-        }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
 
-        /* Premium Sticky Header spanning full screen width */
-        header {
-            width: 100%;
-            border-bottom: 1px solid var(--border);
-            background: rgba(7, 10, 19, 0.85);
-            backdrop-filter: blur(20px);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
 
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 90px;
-            width: 100%;
-        }
+    /* Container */
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
 
-        .logo-area {
-            display: flex;
-            flex-direction: column;
-        }
+    /* Navigation Bar */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      border-bottom: 1px solid var(--border-color);
+      padding: 18px 0;
+    }
 
-        .logo-main {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 28px;
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            color: var(--text-main);
-        }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-        .logo-sub {
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            color: var(--accent-gold);
-            font-weight: 600;
-            margin-top: -2px;
-        }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--text-main);
+    }
 
-        .nav-links {
-            display: flex;
-            gap: 40px;
-            list-style: none;
-        }
+    .logo span {
+      color: var(--primary);
+    }
 
-        .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 15px;
-            font-weight: 500;
-            transition: color 0.2s ease;
-        }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
 
-        .nav-links a:hover {
-            color: var(--text-main);
-        }
+    .nav-links a {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      transition: color 0.3s ease;
+      font-weight: 500;
+    }
 
-        .cta-btn {
-            background: linear-gradient(135deg, #2563eb, #1d4ed8);
-            color: white;
-            padding: 12px 28px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 600;
-            letter-spacing: 0.02em;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
+    .nav-links a:hover {
+      color: var(--secondary);
+    }
 
-        .cta-btn:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.25);
-        }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #000;
+      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.3s ease;
+      display: inline-block;
+    }
 
-        /* Massive Expansive Hero occupying 100% horizontal real estate */
-        .hero-viewport {
-            width: 100%;
-            min-height: 80vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding-top: 100px;
-            padding-bottom: 100px;
-            position: relative;
-        }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
 
-        /* High-tech background element mapping window perimeter */
-        .hero-viewport::after {
-            content: '';
-            position: absolute;
-            top: 10%;
-            right: -5%;
-            width: 45vw;
-            height: 60vh;
-            background: radial-gradient(circle, rgba(37, 99, 235, 0.12) 0%, transparent 75%);
-            z-index: -1;
-            pointer-events: none;
-        }
+    /* Hero Section */
+    .hero {
+      padding: 180px 0 100px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 20%, rgba(236, 138, 22, 0.15), transparent 60%);
+    }
 
-        .hero-viewport h1 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(48px, 6.5vw, 96px);
-            font-weight: 700;
-            line-height: 1.05;
-            letter-spacing: -0.04em;
-            margin-bottom: 24px;
-            max-width: 90%;
-        }
+    .hero h1 {
+      font-size: 3.2rem;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      font-weight: 800;
+    }
 
-        .hero-viewport h1 span {
-            color: transparent;
-            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
-            background: linear-gradient(135deg, #ffffff 30%, var(--accent-gold));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
-        .hero-viewport p {
-            font-size: clamp(18px, 2vw, 24px);
-            color: var(--text-muted);
-            max-width: 950px;
-            margin-bottom: 48px;
-            font-weight: 300;
-        }
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 35px;
+      color: var(--text-muted);
+      font-size: 1.15rem;
+    }
 
-        /* Full Width 3-Column Display Grid Layout */
-        .showcase-section {
-            width: 100%;
-            padding-top: 80px;
-            padding-bottom: 120px;
-            border-top: 1px solid var(--border);
-        }
+    /* Section Styling */
+    section {
+      padding: 90px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
 
-        .grid-stretch {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-            width: 100%;
-        }
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
 
-        .fluid-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            padding: 50px 40px;
-            border-radius: 12px;
-            transition: border-color 0.3s ease, transform 0.3s ease;
-        }
+    .section-title h2 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
 
-        .fluid-card:hover {
-            border-color: rgba(212, 175, 55, 0.3);
-            transform: translateY(-2px);
-        }
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
 
-        .fluid-card h3 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 24px;
-            font-weight: 700;
-            margin-bottom: 16px;
-            letter-spacing: -0.02em;
-        }
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
 
-        .fluid-card p {
-            color: var(--text-muted);
-            font-size: 16px;
-            line-height: 1.6;
-        }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 30px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+    }
 
-        /* Expanded Footer Element spanning full edge-to-edge area */
-        footer {
-            width: 100%;
-            border-top: 1px solid var(--border);
-            padding: 40px 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 14px;
-            color: var(--text-muted);
-        }
+    .card:hover {
+      background: var(--card-hover);
+      transform: translateY(-5px);
+      border-color: var(--primary);
+    }
 
-        /* Window Scaling Media Breakpoints */
-        @media (max-width: 1200px) {
-            .grid-stretch {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
+    .card-icon {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
 
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            .grid-stretch {
-                grid-template-columns: 1fr;
-            }
-            .hero-viewport h1 {
-                max-width: 100%;
-            }
-            footer {
-                flex-direction: column;
-                gap: 16px;
-                text-align: center;
-            }
-        }
-    </style>
+    .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .card-link {
+      margin-top: 15px;
+      display: inline-block;
+      color: var(--secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Stats Section */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      text-align: center;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 35px 20px;
+      border-radius: 10px;
+    }
+
+    .stat-card h3 {
+      font-size: 2.8rem;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+
+    .stat-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Contact Form Section */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 40px;
+    }
+
+    .contact-info h3 {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+    }
+
+    .contact-info p {
+      color: var(--text-muted);
+      margin-bottom: 30px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .info-item i {
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      background: #0a0a0a;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    select.form-control {
+      cursor: pointer;
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    /* Dynamic Popups / Modals */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--card-bg);
+      border: 1px solid var(--primary);
+      border-radius: 12px;
+      max-width: 600px;
+      width: 100%;
+      padding: 35px;
+      position: relative;
+      animation: modalFadeIn 0.3s ease;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      color: #fff;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .modal-header i {
+      font-size: 2rem;
+      color: var(--primary);
+    }
+
+    .modal-body ul {
+      margin-top: 15px;
+      padding-left: 20px;
+      color: var(--text-muted);
+    }
+
+    .modal-body li {
+      margin-bottom: 8px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Success Message Box */
+    .form-success-msg {
+      display: none;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid #22c55e;
+      color: #4ade80;
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <div class="full-window-row nav">
-            <div class="logo-area">
-                <span class="logo-main">IAAC ASIA</span>
-                <span class="logo-sub">Airline &amp; Aviation College</span>
-            </div>
-            <ul class="nav-links">
-                <li><a href="#programs">Training Programs</a></li>
-                <li><a href="#campuses">Our Campuses</a></li>
-                <li><a href="#admissions">Admissions 2026</a></li>
-            </ul>
-            <a href="#apply" class="cta-btn">Apply Online</a>
+  <!-- Navigation Bar -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">ECHOLINE <span>BPO</span></a>
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#stats">Results</a></li>
+        </ul>
+        <a href="#contact" class="btn-primary">Talk to Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Intelligent BPO Operations.<br><span>Global Scale & Precision.</span></h1>
+      <p>EchoLine BPO empowers enterprises with high-efficiency customer support, non-voice back-office processing, financial accounting, and talent solutions.</p>
+      <a href="#contact" class="btn-primary" style="padding: 14px 32px; font-size: 1.05rem;">Request Consultation</a>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Core BPO Services</h2>
+        <p>Click any card to inspect operational workflows and key metrics.</p>
+      </div>
+
+      <div class="grid">
+        <!-- Service Card 1 -->
+        <div class="card" onclick="openModal('inbound')">
+          <i class="fa-solid fa-headset card-icon"></i>
+          <h3>Inbound Support</h3>
+          <p>24/7 multi-channel customer care, omnichannel ticketing, and Tier 1-3 technical desk support.</p>
+          <span class="card-link">View Capabilities <i class="fa-solid fa-arrow-right"></i></span>
         </div>
-    </header>
 
-    <main class="full-window-row">
-        <section class="hero-viewport">
-            <h1>Next-Generation <span>Aviation Training</span> Across Asia.</h1>
-            <p>Launch global operational careers with professional airline certifications. We build world-standard proficiencies in elite flight operations, global logistics management, and executive terminal ground handling arrays.</p>
+        <!-- Service Card 2 -->
+        <div class="card" onclick="openModal('outbound')">
+          <i class="fa-solid fa-phone-volume card-icon"></i>
+          <h3>Outbound Solutions</h3>
+          <p>Lead generation, customer acquisition, market surveys, and debt recovery workflows.</p>
+          <span class="card-link">View Capabilities <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+
+        <!-- Service Card 3 -->
+        <div class="card" onclick="openModal('nonvoice')">
+          <i class="fa-solid fa-keyboard card-icon"></i>
+          <h3>Non-Voice Back-Office</h3>
+          <p>Data annotation, claims processing, document digitization, and content moderation.</p>
+          <span class="card-link">View Capabilities <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+
+        <!-- Service Card 4 -->
+        <div class="card" onclick="openModal('hr')">
+          <i class="fa-solid fa-user-shield card-icon"></i>
+          <h3>HR & Verification</h3>
+          <p>Global background screening, employment verification, and HR management outsourcing.</p>
+          <span class="card-link">View Capabilities <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+
+        <!-- Service Card 5 -->
+        <div class="card" onclick="openModal('finance')">
+          <i class="fa-solid fa-calculator card-icon"></i>
+          <h3>Financial Accounting</h3>
+          <p>End-to-end bookkeeping, payroll execution, invoicing, and accounts receivable/payable management.</p>
+          <span class="card-link">View Capabilities <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+
+        <!-- Service Card 6 -->
+        <div class="card" onclick="openModal('it')">
+          <i class="fa-solid fa-server card-icon"></i>
+          <h3>IT & Cloud Support</h3>
+          <p>Managed IT services, cloud infrastructure management, and round-the-clock helpdesk assistance.</p>
+          <span class="card-link">View Capabilities <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section id="process">
+    <div class="container">
+      <div class="section-title">
+        <h2>How We Onboard & Integrate</h2>
+        <p>A structured 4-step framework designed for zero operational downtime.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <i class="fa-solid fa-magnifying-glass card-icon"></i>
+          <h3>1. Discovery & Audit</h3>
+          <p>We analyze your existing workflows, KPIs, and toolstacks to design a customized operational blueprint.</p>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-sliders card-icon"></i>
+          <h3>2. Process Setup & Pilot</h3>
+          <p>Dedicated team assembly, CRM/SaaS integration, and a low-risk pilot run to establish SLA benchmarks.</p>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-rocket card-icon"></i>
+          <h3>3. Full Scale Deployment</h3>
+          <p>Seamless transition to live operations with 24/7 supervisor monitoring and Quality Assurance (QA) checks.</p>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-chart-line card-icon"></i>
+          <h3>4. Continuous Optimization</h3>
+          <p>Monthly operational audits, AI-assisted productivity updates, and transparent KPI performance reports.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Security Section -->
+  <section id="security">
+    <div class="container">
+      <div class="section-title">
+        <h2>Enterprise-Grade Security</h2>
+        <p>Your client data protection is built into every tier of our operational infrastructure.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <i class="fa-solid fa-lock card-icon"></i>
+          <h3>Data Privacy Compliant</h3>
+          <p>Full compliance protocols for global data handling including strict NDA enforcement across all staff.</p>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-shield-halved card-icon"></i>
+          <h3>ISO & Security Architecture</h3>
+          <p>Clean-room environments, restricted USB/mobile access, and encrypted cloud communication tunnels.</p>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-clock-rotate-left card-icon"></i>
+          <h3>Redundancy & Uptime</h3>
+          <p>Dual-ISP failovers and cloud backups ensure uninterrupted business continuity even during outages.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats / Results Section -->
+  <section id="stats">
+    <div class="container">
+      <div class="section-title">
+        <h2>Proven Performance Metrics</h2>
+        <p>Measurable impact delivered across international client engagements.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>99.4%</h3>
+          <p>SLA Compliance Rate</p>
+        </div>
+        <div class="stat-card">
+          <h3>45%</h3>
+          <p>Average Cost Reduction</p>
+        </div>
+        <div class="stat-card">
+          <h3>24/7/365</h3>
+          <p>Continuous Execution</p>
+        </div>
+        <div class="stat-card">
+          <h3>15 Min</h3>
+          <p>Average Escalation SLA</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <h3>Ready to Scale Your Operations?</h3>
+          <p>Schedule a call with our outsourcing specialists. We will build a tailored operational proposal within 24 hours.</p>
+
+          <div class="info-item">
+            <i class="fa-solid fa-envelope"></i>
             <div>
-                <a href="#explore" class="cta-btn" style="padding: 16px 40px; font-size: 16px; background: #ffffff; color: #070a13;">View All Courses</a>
+              <strong>Email Us</strong>
+              <p style="font-size: 0.9rem; color: var(--text-muted);">contact@echolinebpo.com</p>
             </div>
-        </section>
+          </div>
 
-        <section class="showcase-section">
-            <div class="grid-stretch">
-                <div class="fluid-card">
-                    <h3>Cabin Crew Training</h3>
-                    <p>Comprehensive vocational preparation focused on international safety matrices, high-tier passenger care, emergency containment protocols, and real-world mock-cabin drill execution panels.</p>
-                </div>
-                <div class="fluid-card">
-                    <h3>Airport Ground Operations</h3>
-                    <p>Master passenger control pipelines, advanced check-in hardware architectures, terminal routing metrics, and intensive aircraft line-safety ramp coordination frameworks.</p>
-                </div>
-                <div class="fluid-card">
-                    <h3>Cargo &amp; Logistics Management</h3>
-                    <p>Deep-dive instruction tracking air-freight global optimization workflows, international import/export compliance structures, and rapid supply chain container logistics.</p>
-                </div>
+          <div class="info-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+              <strong>Global Office HQ</strong>
+              <p style="font-size: 0.9rem; color: var(--text-muted);">Colombo, Sri Lanka / International Hubs</p>
             </div>
-        </section>
-    </main>
+          </div>
 
-    <footer class="full-window-row">
-        <p>&copy; 2026 International Airline &amp; Aviation College (IAAC Asia). Monitored &amp; Registered TVEC Educational Standards Platform.</p>
-        <p style="color: var(--accent-gold); letter-spacing: 0.05em; font-weight: 500;">Display Profile: Uncapped Edge Fluid Layout</p>
-    </footer>
+          <div class="info-item">
+            <i class="fa-solid fa-clock"></i>
+            <div>
+              <strong>Working Hours</strong>
+              <p style="font-size: 0.9rem; color: var(--text-muted);">24/7 Operations Support</p>
+            </div>
+          </div>
+        </div>
 
+        <form id="leadForm" onsubmit="handleFormSubmit(event)">
+          <div class="form-success-msg" id="successMsg">
+            <i class="fa-solid fa-circle-check"></i> Thank you! Your request has been received. Our team will contact you shortly.
+          </div>
+
+          <div class="form-group">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" class="form-control" placeholder="John Doe" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Business Email *</label>
+            <input type="email" id="email" class="form-control" placeholder="john@company.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="company">Company Name & Country</label>
+            <input type="text" id="company" class="form-control" placeholder="Acme Inc. (USA)">
+          </div>
+
+          <div class="form-group">
+            <label for="serviceSelect">Service Needed *</label>
+            <select id="serviceSelect" class="form-control" required>
+              <option value="" disabled selected>Select a service...</option>
+              <option value="inbound">Inbound Customer Support</option>
+              <option value="outbound">Outbound / Lead Generation</option>
+              <option value="nonvoice">Non-Voice Back-Office</option>
+              <option value="hr">HR & Background Verification</option>
+              <option value="finance">Financial & Accounting BPO</option>
+              <option value="custom">Custom Dedicated Team</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Project Requirements / Team Size</label>
+            <textarea id="message" class="form-control" placeholder="Tell us about your estimated volume or headcount requirements..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%;">Submit Inquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Dynamic Modal Popup -->
+  <div class="modal-overlay" id="serviceModal" onclick="closeModalOnOverlay(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div class="modal-header">
+        <i id="modalIcon" class="fa-solid fa-headset"></i>
+        <div>
+          <h3 id="modalTitle">Service Title</h3>
+          <span style="font-size: 0.85rem; color: var(--primary);" id="modalCategory">EchoLine Operations</span>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <p id="modalDesc">Detailed explanation of the selected service will render dynamically here.</p>
+        <h4 style="margin-top: 20px; font-size: 1rem;">Key Operational Deliverables:</h4>
+        <ul id="modalList">
+          <!-- Populated by JavaScript -->
+        </ul>
+        <div style="margin-top: 25px; text-align: right;">
+          <a href="#contact" onclick="closeModal()" class="btn-primary" style="font-size: 0.9rem;">Request This Service</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 EchoLine BPO Technologies. All Rights Reserved. Engineered for Performance & Reliability.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript for Interactive Components -->
+  <script>
+    // Modal Service Data
+    const serviceDetails = {
+      inbound: {
+        title: "Inbound Customer Support",
+        icon: "fa-solid fa-headset",
+        category: "Voice & Omnichannel",
+        desc: "Deliver exceptional 24/7 customer experiences through multi-channel voice, live chat, email ticket management, and technical helpdesk services.",
+        features: [
+          "Omnichannel ticketing (Zendesk, Salesforce, Freshdesk)",
+          "Tier 1, 2, & 3 technical support escalations",
+          "Dedicated QA monitoring and Sentiment Score Tracking",
+          "Multilingual agent staffing"
+        ]
+      },
+      outbound: {
+        title: "Outbound Solutions",
+        icon: "fa-solid fa-phone-volume",
+        category: "Growth & Telemarketing",
+        desc: "Accelerate your revenue pipeline and market expansion with trained outbound representatives and specialized CRM dialer infrastructure.",
+        features: [
+          "B2B Lead Generation & Appointment Setting",
+          "Customer Retention and Win-Back Campaigns",
+          "Market Surveys & Data Verification Calls",
+          "Structured Compliance & Script Optimization"
+        ]
+      },
+      nonvoice: {
+        title: "Non-Voice Back-Office",
+        icon: "fa-solid fa-keyboard",
+        category: "Data & Process Automation",
+        desc: "Offload high-volume repetitive tasks to our meticulous back-office processing teams to lower operational overhead.",
+        features: [
+          "E-commerce order fulfillment & inventory sync",
+          "Data entry, OCR verification, & digitization",
+          "AI Data Annotation & Image/Text Labeling",
+          "24/7 Content Moderation"
+        ]
+      },
+      hr: {
+        title: "HR & Background Verification",
+        icon: "fa-solid fa-user-shield",
+        category: "Talent & Compliance",
+        desc: "Comprehensive workforce management, candidate background screening, and streamlined HR operational support.",
+        features: [
+          "Global pre-employment credential checks",
+          "Criminal history & address verification",
+          "Payroll administrative processing",
+          "Employee lifecycle management"
+        ]
+      },
+      finance: {
+        title: "Financial & Accounting BPO",
+        icon: "fa-solid fa-calculator",
+        category: "Finance & Bookkeeping",
+        desc: "Ensure audit-ready financial precision with dedicated offshore accounting teams trained on global accounting software.",
+        features: [
+          "Accounts Payable (AP) & Accounts Receivable (AR)",
+          "Bank & credit card reconciliation",
+          "General Ledger maintenance & Quickbooks/Xero management",
+          "Payroll tax preparation support"
+        ]
+      },
+      it: {
+        title: "IT & Managed Cloud Support",
+        icon: "fa-solid fa-server",
+        category: "Infrastructure & Tech",
+        desc: "Keep your critical IT infrastructure operational around the clock with remote system monitoring and cloud administration.",
+        features: [
+          "24/7 Cloud server monitoring (AWS / Azure)",
+          "Remote Desktop & IT Infrastructure Support",
+          "User provisioning & access control management",
+          "Cybersecurity hygiene & patch management"
+        ]
+      }
+    };
+
+    // Open Modal
+    function openModal(serviceKey) {
+      const data = serviceDetails[serviceKey];
+      if (!data) return;
+
+      document.getElementById('modalTitle').innerText = data.title;
+      document.getElementById('modalIcon').className = data.icon;
+      document.getElementById('modalCategory').innerText = data.category;
+      document.getElementById('modalDesc').innerText = data.desc;
+
+      const listContainer = document.getElementById('modalList');
+      listContainer.innerHTML = '';
+      data.features.forEach(feat => {
+        const li = document.createElement('li');
+        li.innerText = feat;
+        listContainer.appendChild(li);
+      });
+
+      document.getElementById('serviceModal').classList.add('active');
+    }
+
+    // Close Modal
+    function closeModal() {
+      document.getElementById('serviceModal').classList.remove('active');
+    }
+
+    function closeModalOnOverlay(e) {
+      if (e.target.id === 'serviceModal') {
+        closeModal();
+      }
+    }
+
+    // Handle Contact Form Submission
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      
+      const successBox = document.getElementById('successMsg');
+      successBox.style.display = 'block';
+
+      // Reset Form
+      document.getElementById('leadForm').reset();
+
+      // Scroll to message
+      successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      // Auto hide after 6 seconds
+      setTimeout(() => {
+        successBox.style.display = 'none';
+      }, 6000);
+    }
+  </script>
 </body>
 </html>
