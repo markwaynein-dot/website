@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EchoLine BPO | Precision Business Process Outsourcing</title>
-<meta name="description" content="EchoLine BPO — Elite inbound, outbound, non-voice, HR, manpower, and financial accounting outsourcing services driven by operational excellence from Sri Lanka.">
+<title>EchoLine | Precision Business Process Outsourcing</title>
+<meta name="description" content="EchoLine  — Elite inbound, outbound, non-voice, HR, manpower, and financial accounting outsourcing services driven by operational excellence from Sri Lanka.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -818,7 +818,7 @@
 <footer>
   <div class="wrap footer-grid">
     <div>
-      <h4 style="font-size: 20px; color:#FFF; font-family:var(--display); margin-bottom: 16px;">ECHOLINE BPO</h4>
+      <h4 style="font-size: 20px; color:#FFF; font-family:var(--display); margin-bottom: 16px;">ECHOLINE </h4>
       <p>Elite Business Process Outsourcing solutions engineered to deliver maximum performance parameters from Sri Lanka's premium talent infrastructure matrix.</p>
     </div>
     <div>
@@ -841,12 +841,12 @@
     </div>
     <div>
       <h4>Contact Gateway</h4>
-      <p style="color:#FFF; font-family:var(--mono); font-size:13px; margin-bottom:8px;">solutions@echolinebpo.com</p>
+      <p style="color:#FFF; font-family:var(--mono); font-size:13px; margin-bottom:8px;">solutions@echoline.com</p>
       <p>Colombo, Sri Lanka</p>
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <p>&copy; 2026 EchoLine BPO. All international rights reserved.</p>
+    <p>&copy; 2026 EchoLine. All international rights reserved.</p>
     <div>
       <a href="#top">Back to top ↑</a>
     </div>
